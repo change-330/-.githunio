@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逆战未来 - 专业代练平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    
+    <!-- 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F52BA', // 主色调-科技蓝
+                        secondary: '#FF4655', // 辅助色-战斗红
+                        dark: '#0A0E17', // 深色背景
+                        light: '#E2E8F0', // 浅色文本
+                        accent: '#00FFDD', // 强调色-荧光绿
+                    },
+                    fontFamily: {
+                        gaming: ['Orbitron', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 0 10px rgba(0, 255, 221, 0.7);
+            }
+            .bg-gradient-gaming {
+                background: linear-gradient(135deg, #0A0E17 0%, #0F52BA 50%, #0A0E17 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 0 25px rgba(0, 255, 221, 0.4);
+            }
+        }
+    </style>
+    
+    <!-- 引入谷歌字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-light font-gaming overflow-x-hidden">
+    <!-- 导航栏 -->
+    <header class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-accent text-2xl"><i class="fa fa-crosshairs"></i></span>
+                <span class="text-white text-xl font-bold">逆战未来</span>
+                <span class="text-secondary text-sm">代练平台</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-accent transition-colors">首页</a>
+                <a href="#services" class="text-white hover:text-accent transition-colors">代练服务</a>
+                <a href="#prices" class="text-white hover:text-accent transition-colors">价格表</a>
+                <a href="#process" class="text-white hover:text-accent transition-colors">代练流程</a>
+                <a href="#reviews" class="text-white hover:text-accent transition-colors">用户评价</a>
+                <a href="#contact" class="text-white hover:text-accent transition-colors">联系我们</a>
+            </nav>
+            
+            <!-- 联系按钮 -->
+            <a href="#contact" class="hidden md:block bg-secondary hover:bg-secondary/90 text-white px-6 py-2 rounded-full transition-colors">
+                <i class="fa fa-headphones mr-2"></i>立即咨询
+            </a>
+            
+            <!-- 移动端菜单按钮 -->
+            <button class="md:hidden text-white text-2xl" id="menuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div class="md:hidden bg-dark/95 backdrop-blur-md absolute w-full left-0 top-full transform -translate-y-full opacity-0 invisible transition-all duration-300" id="mobileMenu">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-accent py-2 border-b border-gray-800">首页</a>
+                <a href="#services" class="text-white hover:text-accent py-2 border-b border-gray-800">代练服务</a>
+                <a href="#prices" class="text-white hover:text-accent py-2 border-b border-gray-800">价格表</a>
+                <a href="#process" class="text-white hover:text-accent py-2 border-b border-gray-800">代练流程</a>
+                <a href="#reviews" class="text-white hover:text-accent py-2 border-b border-gray-800">用户评价</a>
+                <a href="#contact" class="text-white hover:text-accent py-2">联系我们</a>
+                <a href="#contact" class="bg-secondary text-white px-6 py-3 rounded-full text-center">
+                    <i class="fa fa-headphones mr-2"></i>立即咨询
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区/首页 -->
+    <section id="home" class="relative min-h-screen flex items-center pt-16 bg-gradient-gaming">
+        <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1/1920/1080')] bg-cover bg-center opacity-20"></div>
+        <div class="container mx-auto px-4 py-20 relative z-10">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 leading-tight">
+                        <span class="text-white">逆战未来</span>
+                        <span class="text-accent text-shadow">专业代练</span>
+                    </h1>
+                    <p class="text-gray-300 text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                        十年老牌代练团队，安全高效完成您的游戏代练需求，全程直播可查，账号安全有保障，24小时在线服务。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#prices" class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-full transition-colors">
+                            <i class="fa fa-tag mr-2"></i>查看价格
+                        </a>
+                        <a href="#contact" class="bg-transparent border-2 border-accent hover:bg-accent/10 text-accent px-8 py-3 rounded-full transition-colors">
+                            <i class="fa fa-comments mr-2"></i>立即咨询
+                        </a>
+                    </div>
+                    
+                    <!-- 优势标签 -->
+                    <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div class="flex flex-col items-center">
+                            <span class="text-accent text-2xl mb-2"><i class="fa fa-shield"></i></span>
+                            <span class="text-sm text-gray-300">账号安全</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-accent text-2xl mb-2"><i class="fa fa-bolt"></i></span>
+                            <span class="text-sm text-gray-300">高效代练</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-accent text-2xl mb-2"><i class="fa fa-video-camera"></i></span>
+                            <span class="text-sm text-gray-300">全程直播</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-accent text-2xl mb-2"><i class="fa fa-refund"></i></span>
+                            <span class="text-sm text-gray-300">不满意退款</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block relative">
+                    <div class="relative z-10 rounded-xl overflow-hidden shadow-2xl">
+                        <img src="https://picsum.photos/id/237/600/400" alt="逆战未来游戏画面" class="w-full h-auto rounded-xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end">
+                            <div class="p-6">
+                                <span class="bg-accent/90 text-dark text-xs font-bold px-3 py-1 rounded-full">热门代练</span>
+                                <p class="text-white mt-2 font-medium">等级代练 · 段位提升 · 装备获取</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 装饰元素 -->
+                    <div class="absolute -top-5 -right-5 w-32 h-32 bg-accent/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-primary/20 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 波浪装饰 -->
+        <div class="absolute bottom-0 left-0 w-full">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" class="fill-dark">
+                <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,100L1360,100C1280,100,1120,100,960,100C800,100,640,100,480,100C320,100,160,100,80,100L0,100Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 代练服务 -->
+    <section id="services" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">
+                    <span class="text-white">专业</span>
+                    <span class="text-accent">代练服务</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    我们提供逆战未来全品类代练服务，涵盖等级提升、段位冲刺、装备获取、任务代做等，满足您的所有游戏需求
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 服务卡片1 -->
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-level-up text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">等级代练</h3>
+                    <p class="text-gray-400 mb-4">
+                        高效提升游戏等级，解锁更多游戏内容和特权，支持指定等级定制
+                    </p>
+                    <a href="#contact" class="text-accent hover:text-accent/80 flex items-center">
+                        了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务卡片2 -->
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-trophy text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">段位提升</h3>
+                    <p class="text-gray-400 mb-4">
+                        专业打手代打排位，快速提升段位，上战神、上宗师，效率有保障
+                    </p>
+                    <a href="#contact" class="text-accent hover:text-accent/80 flex items-center">
+                        了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务卡片3 -->
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-gem text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">装备获取</h3>
+                    <p class="text-gray-400 mb-4">
+                        代刷各类稀有装备、武器、皮肤，快速集齐套装，提升战斗力
+                    </p>
+                    <a href="#contact" class="text-accent hover:text-accent/80 flex items-center">
+                        了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务卡片4 -->
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="w-14 h-14 bg-primary/20 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fa fa-list-alt text-accent text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">任务代做</h3>
+                    <p class="text-gray-400 mb-4">
+                        代做日常任务、周任务、活动任务，轻松获取奖励，节省您的时间
+                    </p>
+                    <a href="#contact" class="text-accent hover:text-accent/80 flex items-center">
+                        了解详情 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 价格表 -->
+    <section id="prices" class="py-20 bg-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">
+                    <span class="text-white">透明</span>
+                    <span class="text-accent">价格表</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    所有价格公开透明，无隐藏费用，支持定制化服务报价，量大从优
+                </p>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[800px] border-collapse">
+                    <thead>
+                        <tr class="bg-primary/20 border-b border-gray-800">
+                            <th class="py-4 px-6 text-left text-white">服务类型</th>
+                            <th class="py-4 px-6 text-center text-white">服务内容</th>
+                            <th class="py-4 px-6 text-center text-white">价格 (元)</th>
+                            <th class="py-4 px-6 text-center text-white">预计时长</th>
+                            <th class="py-4 px-6 text-center text-white">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+                            <td class="py-4 px-6 text-white font-medium">装备代肝</td>
+                            <td class="py-4 px-6 text-center text-gray-300">死神镰刀</td>
+                            <td class="py-4 px-6 text-center text-accent">288</td>
+                            <td class="py-4 px-6 text-center text-gray-300">48小时</td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="#contact" class="bg-secondary/90 hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">
+                                    立即下单
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+                            <td class="py-4 px-6 text-white font-medium">装备代肝</td>
+                            <td class="py-4 px-6 text-center text-gray-300">冰点双峰</td>
+                            <td class="py-4 px-6 text-center text-accent">298</td>
+                            <td class="py-4 px-6 text-center text-gray-300">48小时</td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="#contact" class="bg-secondary/90 hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">
+                                    立即下单
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+                            <td class="py-4 px-6 text-white font-medium">准备代肝</td>
+                            <td class="py-4 px-6 text-center text-gray-300">死亡之拥</td>
+                            <td class="py-4 px-6 text-center text-accent">258</td>
+                            <td class="py-4 px-6 text-center text-gray-300">48小时</td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="#contact" class="bg-secondary/90 hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">
+                                    立即下单
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+                            <td class="py-4 px-6 text-white font-medium">准备代肝</td>
+                            <td class="py-4 px-6 text-center text-gray-300">苍霆狼首</td>
+                            <td class="py-4 px-6 text-center text-accent">598</td>
+                            <td class="py-4 px-6 text-center text-gray-300">72小时</td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="#contact" class="bg-secondary/90 hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">
+                                    立即下单
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+                            <td class="py-4 px-6 text-white font-medium">装备代刷</td>
+                            <td class="py-4 px-6 text-center text-gray-300">胡八一</td>
+                            <td class="py-4 px-6 text-center text-accent">688</td>
+                            <td class="py-4 px-6 text-center text-gray-300">72小时</td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="#contact" class="bg-secondary/90 hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">
+                                    立即下单
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-800/50">
+                            <td class="py-4 px-6 text-white font-medium">任务代做</td>
+                            <td class="py-4 px-6 text-center text-gray-300">月度任务全包</td>
+                            <td class="py-4 px-6 text-center text-accent">98</td>
+                            <td class="py-4 px-6 text-center text-gray-300">30天</td>
+                            <td class="py-4 px-6 text-center">
+                                <a href="#contact" class="bg-secondary/90 hover:bg-secondary text-white px-4 py-2 rounded-full text-sm">
+                                    立即下单
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-gray-400 mb-4">
+                    以上为基础价格，具体价格根据账号情况、紧急程度可调整，支持定制化服务
+                </p>
+                <a href="#contact" class="bg-accent hover:bg-accent/90 text-dark px-8 py-3 rounded-full transition-colors inline-block">
+                    <i class="fa fa-comments mr-2"></i>定制专属报价
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 代练流程 -->
+    <section id="process" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">
+                    <span class="text-white">简单</span>
+                    <span class="text-accent">代练流程</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    标准化的代练流程，让您轻松下单，安心等待代练完成，全程可追踪
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- 流程步骤1 -->
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <span class="text-white text-xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">咨询报价</h3>
+                    <p class="text-gray-400 text-sm">联系客服确认代练需求和价格</p>
+                    <div class="hidden lg:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-800 z-0"></div>
+                </div>
+                
+                <!-- 流程步骤2 -->
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <span class="text-white text-xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">支付定金</h3>
+                    <p class="text-gray-400 text-sm">支付50%定金确认代练订单</p>
+                    <div class="hidden lg:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-800 z-0"></div>
+                </div>
+                
+                <!-- 流程步骤3 -->
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <span class="text-white text-xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">开始代练</h3>
+                    <p class="text-gray-400 text-sm">专业打手开始代练服务</p>
+                    <div class="hidden lg:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-800 z-0"></div>
+                </div>
+                
+                <!-- 流程步骤4 -->
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <span class="text-white text-xl font-bold">4</span>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">进度反馈</h3>
+                    <p class="text-gray-400 text-sm">实时反馈代练进度</p>
+                    <div class="hidden lg:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-800 z-0"></div>
+                </div>
+                
+                <!-- 流程步骤5 -->
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <span class="text-white text-xl font-bold">5</span>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">完成验收</h3>
+                    <p class="text-gray-400 text-sm">代练完成后客户验收</p>
+                    <div class="hidden lg:block absolute top-8 left-1/2 w-full h-0.5 bg-gray-800 z-0"></div>
+                </div>
+                
+                <!-- 流程步骤6 -->
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-4 relative z-10">
+                        <span class="text-white text-xl font-bold">6</span>
+                    </div>
+                    <h3 class="text-white font-bold mb-2">支付尾款</h3>
+                    <p class="text-gray-400 text-sm">验收通过支付剩余尾款</p>
+                </div>
+            </div>
+            
+            <!-- 安全保障 -->
+            <div class="mt-16 grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+                    <div class="flex items-start mb-4">
+                        <span class="text-accent text-xl mr-3 mt-1"><i class="fa fa-shield"></i></span>
+                        <div>
+                            <h3 class="text-white font-bold mb-2">账号安全保障</h3>
+                            <p class="text-gray-400 text-sm">
+                                全程使用专业防护软件，绝不使用任何违规程序，保障账号安全，如有封禁全额赔偿
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+                    <div class="flex items-start mb-4">
+                        <span class="text-accent text-xl mr-3 mt-1"><i class="fa fa-clock-o"></i></span>
+                        <div>
+                            <h3 class="text-white font-bold mb-2">按时完成保障</h3>
+                            <p class="text-gray-400 text-sm">
+                                承诺时间内完成代练服务，超时未完成按比例退款，最快1小时加急处理
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-900/50 rounded-xl p-6 border border-gray-800">
+                    <div class="flex items-start mb-4">
+                        <span class="text-accent text-xl mr-3 mt-1"><i class="fa fa-money"></i></span>
+                        <div>
+                            <h3 class="text-white font-bold mb-2">交易安全保障</h3>
+                            <p class="text-gray-400 text-sm">
+                                支持第三方平台担保交易，分阶段付款，验收满意后再付尾款，安全有保障
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户评价 -->
+    <section id="reviews" class="py-20 bg-gray-900/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">
+                    <span class="text-white">客户</span>
+                    <span class="text-accent">真实评价</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    上千位客户的真实评价，见证我们的专业服务和优质口碑
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 评价卡片1 -->
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/1001/60/60" alt="用户头像" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="text-white font-bold">张先生</h4>
+                            <div class="flex text-yellow-500">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "代练效率非常高，承诺24小时完成的等级代练，实际18小时就完成了，账号也很安全，全程直播可以看到，非常放心！"
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        服务类型：等级代练 (1-80级) · 2024-05-12
+                    </p>
+                </div>
+                
+                <!-- 评价卡片2 -->
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/1002/60/60" alt="用户头像" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="text-white font-bold">李女士</h4>
+                            <div class="flex text-yellow-500">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "第一次找代练，本来还担心账号安全问题，结果完全多虑了。打手技术很好，段位提升很快，客服也很耐心解答各种问题。"
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        服务类型：段位提升 (钻石-战神) · 2024-05-18
+                    </p>
+                </div>
+                
+                <!-- 评价卡片3 -->
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 card-hover">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/id/1003/60/60" alt="用户头像" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="text-white font-bold">王先生</h4>
+                            <div class="flex text-yellow-500">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        "已经是第三次找他们家代练了，每次都很满意。这次代刷史诗套装，价格比别家便宜，效率还高，三天就刷齐了，非常推荐！"
+                    </p>
+                    <p class="text-gray-500 text-sm">
+                        服务类型：装备代刷 (史诗套装) · 2024-05-25
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 数据统计 -->
+            <div class="mt-16 grid md:grid-cols-4 gap-6">
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 text-center">
+                    <div class="text-accent text-4xl font-bold mb-2 counter">10000+</div>
+                    <p class="text-gray-400">累计代练订单</p>
+                </div>
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 text-center">
+                    <div class="text-accent text-4xl font-bold mb-2 counter">99.8%</div>
+                    <p class="text-gray-400">按时完成率</p>
+                </div>
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 text-center">
+                    <div class="text-accent text-4xl font-bold mb-2 counter">5000+</div>
+                    <p class="text-gray-400">满意客户</p>
+                </div>
+                <div class="bg-dark rounded-xl p-6 border border-gray-800 text-center">
+                    <div class="text-accent text-4xl font-bold mb-2 counter">10+</div>
+                    <p class="text-gray-400">专业打手团队</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">
+                    <span class="text-white">联系</span>
+                    <span class="text-accent">我们</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    24小时在线客服，随时解答您的疑问，定制专属代练方案
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- 联系方式 -->
+                <div>
+                    <div class="bg-gray-900/50 rounded-xl p-8 border border-gray-800 h-full">
+                        <h3 class="text-xl font-bold text-white mb-6">联系方式</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <span class="text-accent text-xl mr-4 mt-1"><i class="fa fa-weixin"></i></span>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">微信客服</h4>
+                                    <p class="text-gray-400">NJGZS330</p>
+                                    <p class="text-gray-500 text-sm mt-1">扫码添加，24小时在线</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-accent text-xl mr-4 mt-1"><i class="fa fa-qq"></i></span>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">QQ客服</h4>
+                                    <p class="text-gray-400">3280278824</p>
+                                    <p class="text-gray-500 text-sm mt-1">支持QQ快捷咨询</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-accent text-xl mr-4 mt-1"><i class="fa fa-phone"></i></span>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">联系电话</h4>
+                                    <p class="text-gray-400">188-8888-8888</p>
+                                    <p class="text-gray-500 text-sm mt-1">工作时间：24小时服务</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <span class="text-accent text-xl mr-4 mt-1"><i class="fa fa-map-marker"></i></span>
+                                <div>
+                                    <h4 class="text-white font-medium mb-1">工作室地址</h4>
+                                    <p class="text-gray-400">西藏自治区日喀则市</p>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 二维码 -->
+                        <div class="mt-8 flex space-x-6">
+                            <div class="text-center">
+                                <div class="w-32 h-32 bg-gray-800 rounded-lg flex items-center justify-center mb-2">
+                                    <span class="text-gray-500 text-sm">微信二维码</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">扫码添加客服</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-32 h-32 bg-gray-800 rounded-lg flex items-center justify-center mb-2">
+                                    <span class="text-gray-500 text-sm">QQ二维码</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">扫码加入交流群</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 咨询表单 -->
+                <div>
+                    <div class="bg-gray-900/50 rounded-xl p-8 border border-gray-800 h-full">
+                        <h3 class="text-xl font-bold text-white mb-6">在线咨询</h3>
+                        
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-gray-300 mb-2">您的昵称</label>
+                                <input type="text" id="name" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent" placeholder="请输入您的昵称">
+                            </div>
+                            
+                            <div>
+                                <label for="contact" class="block text-gray-300 mb-2">联系方式</label>
+                                <input type="text" id="contact" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent" placeholder="微信/QQ/电话均可">
+                            </div>
+                            
+                            <div>
+                                <label for="service" class="block text-gray-300 mb-2">需要的服务类型</label>
+                                <select id="service" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent">
+                                    <option value="">请选择服务类型</option>
+                                    <option value="level">等级代练</option>
+                                    <option value="rank">段位提升</option>
+                                    <option value="equipment">装备代刷</option>
+                                    <option value="task">任务代做</option>
+                                    <option value="other">其他定制服务</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-300 mb-2">具体需求</label>
+                                <textarea id="message" rows="4" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent" placeholder="请详细描述您的代练需求..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-secondary hover:bg-secondary/90 text-white font-medium py-3 rounded-lg transition-colors">
+                                <i class="fa fa-paper-plane mr-2"></i>提交咨询
+                            </button>
+                        </form>
+                        
+                        <div class="mt-6 text-gray-500 text-sm">
+                            <p>✓ 提交后客服会在5分钟内联系您</p>
+                            <p>✓ 我们承诺不会泄露您的任何个人信息</p>
+                            <p>✓ 支持先代练后付款，安全有保障</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 py-10 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <span class="text-accent text-2xl"><i class="fa fa-crosshairs"></i></span>
+                        <span class="text-white text-xl font-bold">逆战未来</span>
+                        <span class="text-secondary text-sm">代练平台</span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-4">
+                        专业逆战未来代练平台，十年老牌团队，安全高效，值得信赖
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                            <i class="fa fa-qq text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors">
+                            <i class="fa fa-yy text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-accent transition-colors">首页</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-accent transition-colors">代练服务</a></li>
+                        <li><a href="#prices" class="text-gray-400 hover:text-accent transition-colors">价格表</a></li>
+                        <li><a href="#process" class="text-gray-400 hover:text-accent transition-colors">代练流程</a></li>
+                        <li><a href="#reviews" class="text-gray-400 hover:text-accent transition-colors">用户评价</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">服务支持</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">常见问题</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">账号安全</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">退款政策</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">代练须知</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">投诉建议</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">24小时客服</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-weixin text-accent mr-2"></i>
+                            <span class="text-gray-400">nizhanweilai001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-qq text-accent mr-2"></i>
+                            <span class="text-gray-400">88888888</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-accent mr-2"></i>
+                            <span class="text-gray-400">138-8888-8888</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-clock-o text-accent mr-2"></i>
+                            <span class="text-gray-400">7×24小时在线服务</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-6 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>© 2024 逆战未来代练平台 版权所有 | 本网站仅提供代练信息服务，与游戏官方无关</p>
+                <p class="mt-2">温馨提示：适度游戏益脑，沉迷游戏伤身，合理安排时间，享受健康生活</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-accent text-dark w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-accent/90">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('py-3');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-dark/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-3');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+        
+        menuBtn.addEventListener('click', () => {
+            if (!menuOpen) {
+                mobileMenu.classList.remove('-translate-y-full', 'opacity-0', 'invisible');
+                mobileMenu.classList.add('translate-y-0', 'opacity-100', 'visible');
+                menuBtn.innerHTML = '<i class="fa fa-times"></i>';
+                menuOpen = true;
+            } else {
+                mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'invisible');
+                mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'visible');
+                menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                menuOpen = false;
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单
+                if (menuOpen) {
+                    mobileMenu.classList.add('-translate-y-full', 'opacity-0', 'invisible');
+                    mobileMenu.classList.remove('translate-y-0', 'opacity-100', 'visible');
+                    menuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+                    menuOpen = false;
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 表单提交
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const name = document.getElementById('name').value;
+            const contact = document.getElementById('contact').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            
+            // 简单验证
+            if (!name || !contact || !service || !message) {
+                alert('请填写完整的咨询信息！');
+                return;
+            }
+            
+            // 模拟提交成功
+            alert('咨询信息提交成功！客服将在5分钟内联系您。');
+            contactForm.reset();
+        });
+        
+        // 数字计数动画
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    clearInterval(timer);
+                    start = target;
+                }
+                element.textContent = start.toFixed(1);
+                if (target % 1 === 0) {
+                    element.textContent = Math.floor(start);
+                    if (element.textContent.includes('+')) {
+                        element.textContent = Math.floor(start) + '+';
+                    }
+                }
+            }, 16);
+        }
+        
+        // 监听元素可见性
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const targetText = counter.textContent;
+                        let target = parseFloat(targetText.replace(/\+|%/g, ''));
+                        animateCounter(counter, target);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        // 观察统计数据区域
+        const statsSection = document.querySelector('#reviews .grid.md\\:grid-cols-4');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
